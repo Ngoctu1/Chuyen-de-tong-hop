@@ -9,13 +9,19 @@ class Role extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['name', 'description'];
+    public const ADMIN = 'admin';
+    public const DIRECTOR = 'director';
+    public const HR_MANAGER = 'hr_manager';
+    public const HR = 'hr';
+    public const EMPLOYEE = 'employee';
 
-    public const HR = 'HR';
-    public const DIRECTOR = 'Director';
-    public const EMPLOYEE = 'Employee';
-    public const ADMIN = 'Admin';
+    protected $fillable = [
+        'name',
+        'description',
+    ];
 
-
-    public function users() { return $this->hasMany(User::class); }
+    public function users()
+    {
+        return $this->hasMany(User::class);
+    }
 }

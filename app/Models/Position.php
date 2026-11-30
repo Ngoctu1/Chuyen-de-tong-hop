@@ -9,8 +9,15 @@ class Position extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['code', 'name', 'description', 'status'];
+    protected $fillable = [
+        'code',
+        'name',
+        'description',
+        'status',
+    ];
 
-
-    public function employees() { return $this->hasMany(Employee::class); }
+    public function employees()
+    {
+        return $this->hasMany(Employee::class);
+    }
 }
