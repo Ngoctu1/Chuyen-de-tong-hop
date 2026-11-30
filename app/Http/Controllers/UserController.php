@@ -1,7 +1,7 @@
 <?php
 
-namespace App\Http\Controllers;
 
+namespace App\Http\Controllers;
 use App\Http\Requests\{SendAccountInvitationRequest, UpdateUserRoleRequest, UpdateUserStatusRequest};
 use App\Models\{Employee, Role, User};
 use App\Services\{AccountInvitationService, AuditLogger};
