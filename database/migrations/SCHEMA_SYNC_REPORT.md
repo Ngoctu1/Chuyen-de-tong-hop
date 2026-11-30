@@ -1,32 +1,21 @@
-# Schema HRM phát triển — 8 bảng nghiệp vụ
+# Schema HRM chuẩn hóa — 21 bảng nghiệp vụ
 
-Bộ migration mô tả trực tiếp cấu trúc cuối cùng cho database phát triển có thể tạo lại từ Seeder.
+Bộ migration phản ánh đầy đủ Mục 9 của tài liệu **Kiến Trúc Tổng Thể Hệ Thống Quản Lý Nhân Sự (Nhóm 10)**.
 
-## Bảng nghiệp vụ
+## 7 Nhóm & 21 Bảng vật lý
 
-1. `roles` — Admin, Director, HR và Employee.
-2. `departments`.
-3. `positions`.
-4. `employees` — thông tin nhân sự, phòng ban, chức vụ và `profile_photo_path`.
-5. `users` — tài khoản, vai trò, trạng thái kích hoạt.
-6. `contracts` — hợp đồng nội bộ và `signed_document_path` cho bản đã ký.
-7. `leave_requests` — yêu cầu nghỉ phép, trạng thái duyệt và thông tin người duyệt.
-8. `audit_logs` — nhật ký nghiệp vụ.
+1. **Phân quyền & Tài khoản (2)**: `roles`, `users`
+2. **Tổ chức & Hồ sơ (4)**: `departments`, `positions`, `employees`, `employee_documents`
+3. **Hợp đồng lao động (1)**: `contracts`
+4. **Chấm công & Giải trình (2)**: `attendances`, `attendance_explanations`
+5. **Nghỉ phép, Lễ & OT (4)**: `holidays`, `leave_balances`, `leave_requests`, `overtime_requests`
+6. **Đánh giá KPI đa cấp (4)**: `kpi_templates`, `kpi_template_items`, `kpi_periods`, `kpi_evaluations`
+7. **Bảng lương & Truy vết (4)**: `payroll_periods`, `payroll_adjustments`, `payroll_details`, `audit_logs`
 
-Các bảng hạ tầng Laravel (`cache`, `cache_locks`, `jobs`, `job_batches`, `failed_jobs`, `sessions`) vẫn được giữ. Các module chấm công và bảng lương đã được loại bỏ hoàn toàn; do đó không còn bảng, khóa ngoại hay migration tương ứng.
+Các bảng hạ tầng Laravel (`cache`, `cache_locks`, `jobs`, `job_batches`, `failed_jobs`, `sessions`) được giữ để phục vụ phiên, hàng đợi và bộ nhớ đệm.
 
-## Ràng buộc chính
-
-- Hợp đồng và hồ sơ nhân viên lưu **đường dẫn Storage**, không lưu dữ liệu tệp hay URL công khai trong database.
-- `leave_requests` có kiểm tra khoảng ngày hợp lệ, trạng thái duyệt và người duyệt ở cấp database; Controller còn kiểm tra chồng lấn với yêu cầu `pending`/`approved`.
-- Database dùng MySQL/MariaDB do các migration tạo bảng sử dụng cú pháp SQL của hệ này.
-
-## Tạo lại database phát triển
-
-Chỉ chạy sau khi xác nhận môi trường là `local` và tên database đúng database phát triển:
+## Khởi tạo lại database phát triển
 
 ```powershell
 php artisan migrate:fresh --seed
 ```
-
-Lệnh xóa toàn bộ dữ liệu trong database đang kết nối. Không dùng để nâng cấp database cần bảo toàn dữ liệu.
