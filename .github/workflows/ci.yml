@@ -27,7 +27,7 @@ jobs:
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
-          php-version: "8.3"
+          php-version: "8.4"
           extensions: mbstring, xml, pdo_mysql, zip, gd
           coverage: none
 
@@ -57,7 +57,7 @@ jobs:
 
       - name: Build frontend assets (Vite)
         run: |
-          npm ci
+          npm install
           npm run build
 
       - name: Run tests
