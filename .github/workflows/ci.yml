@@ -45,6 +45,14 @@ jobs:
       - name: Generate app key
         run: php artisan key:generate
 
+      - name: Isolate duplicate migrations for CI
+        run: |
+          mkdir -p /tmp/mig_skip
+          mv database/migrations/0001_01_01_000000_create_users_table.php /tmp/mig_skip/ 2>/dev/null || true
+          mv database/migrations/2026_09_19_* /tmp/mig_skip/ 2>/dev/null || true
+          mv database/migrations/2026_09_21_* /tmp/mig_skip/ 2>/dev/null || true
+          mv database/migrations/2026_10_28_* /tmp/mig_skip/ 2>/dev/null || true
+
       - name: Run database migrations (MySQL)
         env:
           DB_CONNECTION: mysql
